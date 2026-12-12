@@ -144,6 +144,33 @@ body {
   line-height: 1.5;
 }
 
+
+/* VÝUKOVÁ AKTIVITA AI POD LUPOU */
+.page-wrap{max-width:1120px;margin:0 auto}
+.learning-outcome{border-radius:16px;box-shadow:0 3px 12px #20334a0a}
+.learning-item{border-radius:12px}
+.section-intro{background:#eef3ff;border:1px solid #d6e5f6;border-radius:16px;padding:22px;margin:18px 0}
+.section-intro h2,.gallery-heading h2,.quiz-panel h2,.reflection h2{margin:0 0 8px;color:#1f4771}
+.section-intro p,.gallery-heading p,.quiz-panel>p,.reflection>p{line-height:1.55;margin:6px 0}
+.gallery-heading{margin:28px 0 14px}
+.case{border-radius:14px;box-shadow:0 3px 12px #20334a0a}
+.case h3{color:#315f91}
+.case img{background:#f1f4f8}
+.quiz-panel,.reflection{background:#fff;border-radius:16px;padding:22px;margin:24px 0;box-shadow:0 3px 12px #20334a0a}
+.quiz-question{border:1px solid #e1e8f0;border-radius:12px;padding:16px;margin:14px 0}
+.quiz-question h3{margin:0 0 12px;font-size:17px}
+.quiz-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.quiz-options button,.reflection button{border:1px solid #cbd8e6;border-radius:10px;padding:11px 13px;background:#f7f9fc;color:#24364a;font:inherit;text-align:left;cursor:pointer}
+.quiz-options button:hover,.reflection button:hover{background:#eaf2fc;border-color:#7ba9da}
+.quiz-options button:disabled{cursor:default;opacity:1}
+.quiz-feedback{margin:10px 0 0;padding:10px 12px;border-radius:9px;background:#f0f5fb;line-height:1.45}
+.quiz-score{font-weight:bold;color:#1f4771;margin-top:14px}
+.reflection select,.reflection textarea{box-sizing:border-box;width:100%;padding:11px;border:1px solid #cbd8e6;border-radius:9px;font:inherit;margin:7px 0 14px;background:white}
+.reflection textarea{min-height:85px;resize:vertical}
+.reflection button{background:#1f4771;color:white;border:0;text-align:center}
+.reflection-result{margin-top:12px;color:#245b3d;font-weight:bold}
+@media(max-width:650px){.section-intro,.quiz-panel,.reflection{padding:15px}.quiz-options{grid-template-columns:1fr}}
+
 </style>
 </head>
 
@@ -190,8 +217,35 @@ body {
 </section>
 
 
+<div class="page-wrap">
+<section class="section-intro">
+ <h2>AI pod lupou</h2>
+ <p>Umělá inteligence se objevuje v aplikacích, hrách i při vyhledávání informací. Prohlédni si plakáty žáků 4. A, zjisti, co o AI už víš, a vyzkoušej si krátký kvíz.</p>
+</section>
+<div class="gallery-heading"><h2>1. Prohlédni si žákovské plakáty</h2><p>Každý plakát představuje jeden způsob, jak vysvětlit, co je umělá inteligence. Kliknutím obrázek zvětšíš.</p></div>
+</div>
+
 <!-- GALERIE -->
 <div id="board" class="grid"></div>
+
+<div class="page-wrap">
+<section class="quiz-panel" id="quiz">
+ <h2>2. Ověř si, co víš o AI</h2>
+ <p>Vyber u každé otázky jednu odpověď. Po kliknutí se dozvíš, jestli ses rozhodl/a správně.</p>
+ <div id="quizQuestions"></div>
+ <div class="quiz-score" id="quizScore" aria-live="polite"></div>
+</section>
+<section class="reflection">
+ <h2>3. Který plakát tě zaujal?</h2>
+ <p>Vyber plakát, který podle tebe nejlépe vysvětluje, co je umělá inteligence. Zkus napsat, čím tě zaujal.</p>
+ <label for="posterChoice">Můj vybraný plakát</label>
+ <select id="posterChoice"><option value="">Vyber číslo plakátu</option><option value="1">Plakát 1</option><option value="2">Plakát 2</option><option value="3">Plakát 3</option><option value="4">Plakát 4</option><option value="5">Plakát 5</option><option value="6">Plakát 6</option><option value="7">Plakát 7</option><option value="8">Plakát 8</option><option value="9">Plakát 9</option><option value="10">Plakát 10</option></select>
+ <label for="posterReason">Proč sis ho vybral/a?</label>
+ <textarea id="posterReason" placeholder="Například: Je přehledný, dobře vysvětluje pojem AI nebo obsahuje zajímavý příklad…"></textarea>
+ <button type="button" onclick="saveReflection()">Dokončit aktivitu</button>
+ <div class="reflection-result" id="reflectionResult" aria-live="polite"></div>
+</section>
+</div>
 
 <!-- FULLSCREEN -->
 <div id="viewer">
@@ -244,6 +298,44 @@ function openViewer(src){
 
 function closeViewer(){
   document.getElementById("viewer").style.display = "none";
+}
+
+
+/* KVÍZ AI POD LUPOU */
+const quizData=[
+ {q:"Co znamená zkratka AI?",a:["Automatická instalace","Umělá inteligence","Aktivní internet","Aplikace informací"],correct:1,why:"AI je zkratka anglického Artificial Intelligence, česky umělá inteligence."},
+ {q:"Která činnost může být příkladem využití AI?",a:["Rozpoznávání řeči v hlasovém asistentovi","Obyčejná tužka na psaní","Papírový sešit","Mechanické pravítko"],correct:0,why:"Hlasový asistent může pomocí AI rozpoznávat, co člověk říká, a reagovat na jeho požadavky."},
+ {q:"Odkud se AI učí rozpoznávat například obrázky?",a:["Z náhodných tipů bez dat","Z příkladů a dat, na kterých se trénuje","Pouze z pokynů jednoho člověka","Z vlastních pocitů"],correct:1,why:"Systémy AI se učí hledat vzory v datech a příkladech, které dostanou při trénování."},
+ {q:"Může umělá inteligence vytvořit nesprávnou nebo vymyšlenou informaci?",a:["Ne, vždy má pravdu","Ano, proto je potřeba výsledek ověřovat","Jen když nemá připojení k internetu","Pouze při kreslení obrázků"],correct:1,why:"AI může vytvářet nepřesné nebo smyšlené odpovědi. Důležité informace je proto potřeba ověřovat."},
+ {q:"Jak je nejlepší přistupovat k odpovědím AI?",a:["Věřit všemu, co napíše","Nikdy AI nepoužívat","Přemýšlet, kontrolovat informace a používat vlastní úsudek","Posílat jí všechna osobní data"],correct:2,why:"AI může být užitečným pomocníkem, ale člověk musí přemýšlet, kontrolovat výsledky a chránit své soukromí."}
+];
+const quizRoot=document.getElementById("quizQuestions");
+let quizCorrect=0,quizAnswered=0;
+quizData.forEach((item,i)=>{
+ const card=document.createElement("div");card.className="quiz-question";
+ const heading=document.createElement("h3");heading.textContent=(i+1)+". "+item.q;card.appendChild(heading);
+ const options=document.createElement("div");options.className="quiz-options";
+ const feedback=document.createElement("p");feedback.className="quiz-feedback";feedback.hidden=true;
+ item.a.forEach((answer,j)=>{
+  const button=document.createElement("button");button.type="button";button.textContent=answer;
+  button.addEventListener("click",()=>{
+   if(card.dataset.answered)return;
+   card.dataset.answered="1";quizAnswered++;
+   const ok=j===item.correct;if(ok)quizCorrect++;
+   options.querySelectorAll("button").forEach(b=>b.disabled=true);
+   feedback.hidden=false;feedback.textContent=(ok?"Správně! ":"Zkus si zapamatovat: ")+item.why;
+   document.getElementById("quizScore").textContent=quizAnswered===quizData.length?"Výsledek: "+quizCorrect+" z "+quizData.length+" správných odpovědí.":"Zodpovězeno "+quizAnswered+" z "+quizData.length+" otázek.";
+  });
+  options.appendChild(button);
+ });
+ card.appendChild(options);card.appendChild(feedback);quizRoot.appendChild(card);
+});
+function saveReflection(){
+ const choice=document.getElementById("posterChoice").value;
+ const reason=document.getElementById("posterReason").value.trim();
+ const result=document.getElementById("reflectionResult");
+ if(!choice||!reason){result.style.color="#9a4b22";result.textContent="Vyber plakát a napiš krátké zdůvodnění.";return;}
+ result.style.color="#245b3d";result.textContent="Skvělé! Dokončil/a jsi aktivitu a své rozhodnutí jsi zdůvodnil/a.";
 }
 
 </script>
