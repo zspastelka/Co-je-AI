@@ -5,171 +5,50 @@
 <title>Co je to AI</title>
 
 <style>
-body {
-  font-family: Arial, sans-serif;
-  background: #f4f6f8;
-  margin: 0;
-  padding: 20px;
-}
-
-/* HLAVIČKA */
-.header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  margin-bottom: 10px;
-}
-
-.header-left img,
-.header-right img {
-  height: 60px;
-}
-
-.header-center {
-  text-align: center;
-  flex: 1;
-}
-
-.header-center h1 {
-  margin: 0;
-}
-
-.header-center h2 {
-  margin: 5px 0 0;
-  font-size: 18px;
-  color: #555;
-}
-
-.support-text {
-  font-size: 11px;
-}
-
-/* BLOK */
-#method {
-  background: #eef3ff;
-  border-left: 6px solid #4a90e2;
-  padding: 15px;
-  margin: 20px 0;
-}
-
-/* RESPONZIVNÍ GRID */
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 20px;
-}
-
-/* KARTA */
-.case {
-  background: white;
-  padding: 10px;
-  border-radius: 10px;
-  text-align: center;
-}
-
-.case img {
-  width: 100%;
-  height: 220px;
-  object-fit: contain;
-  background: #eee;
-  border-radius: 8px;
-  cursor: pointer;
-}
-
-/* FULLSCREEN */
-#viewer {
-  display:none;
-  position:fixed;
-  top:0;
-  width:100%;
-  height:100%;
-  background:rgba(0,0,0,0.9);
-  justify-content:center;
-  align-items:center;
-}
-
-#viewer img {
-  max-width:90%;
-  max-height:90%;
-}
-
-#close {
-  position:absolute;
-  top:20px;
-  right:30px;
-  color:white;
-  font-size:30px;
-  cursor:pointer;
-}
-
-/* MOBIL */
-@media (max-width:600px){
-  .header {
-    flex-direction: column;
-    gap: 10px;
-  }
-}
-
-/* CO JSME SI Z PROJEKTU ODNESLI */
-.learning-outcome {
-  background: #fff;
-  border-radius: 10px;
-  padding: 18px 20px;
-  margin: 0 0 25px;
-}
-.learning-outcome h2 {
-  margin: 0 0 15px;
-  text-align: center;
-  font-size: 22px;
-  color: #333;
-}
-.learning-columns {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 15px;
-}
-.learning-item {
-  background: #f4f6f8;
-  border-radius: 8px;
-  padding: 14px;
-}
-.learning-item h3 {
-  margin: 0 0 8px;
-  font-size: 17px;
-  color: #315f91;
-}
-.learning-item p {
-  margin: 0;
-  line-height: 1.5;
-}
-
-
-/* VÝUKOVÁ AKTIVITA AI POD LUPOU */
-.page-wrap{max-width:1120px;margin:0 auto}
-.learning-outcome{border-radius:16px;box-shadow:0 3px 12px #20334a0a}
-.learning-item{border-radius:12px}
-.section-intro{background:#eef3ff;border:1px solid #d6e5f6;border-radius:16px;padding:22px;margin:18px 0}
-.section-intro h2,.gallery-heading h2,.quiz-panel h2,.reflection h2{margin:0 0 8px;color:#1f4771}
-.section-intro p,.gallery-heading p,.quiz-panel>p,.reflection>p{line-height:1.55;margin:6px 0}
-.gallery-heading{margin:28px 0 14px}
-.case{border-radius:14px;box-shadow:0 3px 12px #20334a0a}
-.case h3{color:#315f91}
-.case img{background:#f1f4f8}
-.quiz-panel,.reflection{background:#fff;border-radius:16px;padding:22px;margin:24px 0;box-shadow:0 3px 12px #20334a0a}
-.quiz-question{border:1px solid #e1e8f0;border-radius:12px;padding:16px;margin:14px 0}
+:root{--blue:#245b91;--blue2:#eaf2fb;--ink:#243247;--muted:#64748b;--line:#dce5ef;--bg:#f4f6f8}
+*{box-sizing:border-box}
+body{margin:0;padding:20px;font-family:Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+.wrap{max-width:1120px;margin:0 auto}
+.header{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:0 auto 22px}
+.header img{max-height:58px;max-width:150px;object-fit:contain}
+.support{font-size:11px;color:var(--muted)}
+.brand{text-align:right}
+h1{font-size:clamp(25px,4vw,38px);line-height:1.15;margin:0;text-align:center;color:#1f4771}
+.subtitle{text-align:center;color:#526174;margin:8px 0 22px;font-size:18px}
+.intro,.learning-outcome,.quiz-panel,.reflection{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:18px;box-shadow:0 3px 12px #20334a0a}
+.intro{background:var(--blue2);border-color:#d6e5f6}
+.intro h2,.learning-outcome h2,.quiz-panel h2,.reflection h2{margin:0 0 8px;color:#234f7e}
+.intro p{margin:5px 0}
+.learning-columns{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:12px}
+.learning-item{background:#f5f8fc;border-radius:10px;padding:13px}
+.learning-item h3{font-size:16px;color:#315f91;margin:0 0 5px}
+.learning-item p{margin:0}
+.gallery-heading{margin:24px 0 14px}
+.gallery-heading h2{margin:0 0 5px;color:#234f7e}
+.gallery-heading p{margin:0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:22px}
+.case{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center;box-shadow:0 3px 12px #20334a0a}
+.case h3{font-size:16px;color:#315f91;margin:0 0 9px}
+.case img{display:block;width:100%;height:220px;object-fit:contain;background:#edf1f5;border-radius:9px;cursor:zoom-in}
+.quiz-panel>p,.reflection>p{margin:5px 0 12px}
+.quiz-question{border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0;background:#fff}
 .quiz-question h3{margin:0 0 12px;font-size:17px}
 .quiz-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.quiz-options button,.reflection button{border:1px solid #cbd8e6;border-radius:10px;padding:11px 13px;background:#f7f9fc;color:#24364a;font:inherit;text-align:left;cursor:pointer}
-.quiz-options button:hover,.reflection button:hover{background:#eaf2fc;border-color:#7ba9da}
-.quiz-options button:disabled{cursor:default;opacity:1}
-.quiz-feedback{margin:10px 0 0;padding:10px 12px;border-radius:9px;background:#f0f5fb;line-height:1.45}
-.quiz-score{font-weight:bold;color:#1f4771;margin-top:14px}
-.reflection select,.reflection textarea{box-sizing:border-box;width:100%;padding:11px;border:1px solid #cbd8e6;border-radius:9px;font:inherit;margin:7px 0 14px;background:white}
-.reflection textarea{min-height:85px;resize:vertical}
-.reflection button{background:#1f4771;color:white;border:0;text-align:center}
-.reflection-result{margin-top:12px;color:#245b3d;font-weight:bold}
-@media(max-width:650px){.section-intro,.quiz-panel,.reflection{padding:15px}.quiz-options{grid-template-columns:1fr}}
+.quiz-options button,.reflection button{border:0;border-radius:9px;padding:10px 15px;font-size:15px;font-weight:bold;cursor:pointer;background:#e8eef5;color:#29425e;text-align:left}
+.quiz-options button:hover,.reflection button:hover{filter:brightness(.97)}
+.quiz-options button:disabled{opacity:.55;cursor:default}
+.quiz-feedback{margin:10px 0 0;padding:10px 12px;border-radius:9px;background:#f1f6fb;line-height:1.45}
+.quiz-score{font-weight:bold;color:var(--blue);margin-top:14px}
+label{font-weight:bold;display:block;margin:14px 0 6px}
+.reflection select,.reflection textarea{box-sizing:border-box;width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;margin:7px 0 14px;background:white}
+.reflection textarea{min-height:84px;resize:vertical}
+.reflection button{background:var(--blue);color:white;text-align:center}
+.reflection-result{margin-top:12px;color:#23734c;font-weight:bold}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:12px}
+#viewer{display:none;position:fixed;inset:0;background:#07111eef;z-index:10;align-items:center;justify-content:center;padding:25px}
+#viewer img{max-width:95vw;max-height:90vh;object-fit:contain}
+#close{position:absolute;top:15px;right:18px;color:white;font-size:30px;cursor:pointer}
+@media(max-width:650px){body{padding:12px}.header{gap:8px}.header img{max-width:85px;max-height:42px}.support{font-size:9px}.intro,.learning-outcome,.quiz-panel,.reflection{padding:15px}.case img{height:190px}.quiz-options{grid-template-columns:1fr}}
 
 </style>
 </head>
@@ -177,24 +56,13 @@ body {
 <body>
 
 <!-- HLAVIČKA -->
-<div class="header">
-
-  <div class="header-left">
-    <img src="logo-o2-chytra-skola.png">
-    <div class="support-text">Podpořeno z programu O2 Chytrá škola.</div>
-  </div>
-
-  <div class="header-center">
-    <h1>Co je to AI</h1>
-    <h2>Vyhledáváme informace o AI a tvoříme plakátky</h2>
-  </div>
-
-  <div class="header-right">
-    <img src="logo-zs-pastelka.png">
-  </div>
-
-</div>
-
+<div class="wrap">
+<header class="header">
+ <div><img src="logo-o2-chytra-skola.png" alt="O2 Chytrá škola"><div class="support">Podpořeno z programu O2 Chytrá škola.</div></div>
+ <div class="brand"><img src="logo-zs-pastelka.png" alt="ZŠ Pastelka"></div>
+</header>
+<h1>Co je to AI</h1>
+<p class="subtitle">Vyhledáváme informace o AI a tvoříme plakátky</p>
 <!-- BLOK -->
 
 
@@ -217,8 +85,7 @@ body {
 </section>
 
 
-<div class="page-wrap">
-<section class="section-intro">
+<section class="intro">
  <h2>AI pod lupou</h2>
  <p>Umělá inteligence se objevuje v aplikacích, hrách i při vyhledávání informací. Prohlédni si plakáty žáků 4. A, zjisti, co o AI už víš, a vyzkoušej si krátký kvíz.</p>
 </section>
@@ -228,7 +95,6 @@ body {
 <!-- GALERIE -->
 <div id="board" class="grid"></div>
 
-<div class="page-wrap">
 <section class="quiz-panel" id="quiz">
  <h2>2. Ověř si, co víš o AI</h2>
  <p>Vyber u každé otázky jednu odpověď. Po kliknutí se dozvíš, jestli ses rozhodl/a správně.</p>
@@ -245,6 +111,7 @@ body {
  <button type="button" onclick="saveReflection()">Dokončit aktivitu</button>
  <div class="reflection-result" id="reflectionResult" aria-live="polite"></div>
 </section>
+<footer>Výukový materiál ZŠ a MŠ Mladá Boleslav, 17. listopadu 1325 • Co je to AI • O2 Chytrá škola</footer>
 </div>
 
 <!-- FULLSCREEN -->
