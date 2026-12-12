@@ -101,15 +101,12 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:12px}
  <div id="quizQuestions"></div>
  <div class="quiz-score" id="quizScore" aria-live="polite"></div>
 </section>
-<section class="reflection">
- <h2>3. Který plakát tě zaujal?</h2>
- <p>Vyber plakát, který podle tebe nejlépe vysvětluje, co je umělá inteligence. Zkus napsat, čím tě zaujal.</p>
- <label for="posterChoice">Můj vybraný plakát</label>
- <select id="posterChoice"><option value="">Vyber číslo plakátu</option><option value="1">Plakát 1</option><option value="2">Plakát 2</option><option value="3">Plakát 3</option><option value="4">Plakát 4</option><option value="5">Plakát 5</option><option value="6">Plakát 6</option><option value="7">Plakát 7</option><option value="8">Plakát 8</option><option value="9">Plakát 9</option><option value="10">Plakát 10</option></select>
- <label for="posterReason">Proč sis ho vybral/a?</label>
- <textarea id="posterReason" placeholder="Například: Je přehledný, dobře vysvětluje pojem AI nebo obsahuje zajímavý příklad…"></textarea>
- <button type="button" onclick="saveReflection()">Dokončit aktivitu</button>
- <div class="reflection-result" id="reflectionResult" aria-live="polite"></div>
+<section class="quiz-panel" id="mythQuiz">
+ <h2>3. Pravda, nebo mýtus?</h2>
+ <p>Dokážeš rozeznat, co je o umělé inteligenci pravda a co je jen rozšířený omyl? U každého tvrzení rozhodni, jestli je pravdivé, nebo jde o mýtus. Po výběru se ti zobrazí vysvětlení.</p>
+ <div id="mythQuestions"></div>
+ <div class="quiz-score" id="mythScore" aria-live="polite"></div>
+ <button type="button" id="mythRestart" style="display:none" onclick="restartMythQuiz()">Zkusit znovu</button>
 </section>
 <footer>Výukový materiál ZŠ a MŠ Mladá Boleslav, 17. listopadu 1325 • Co je to AI • O2 Chytrá škola</footer>
 </div>
@@ -197,13 +194,56 @@ quizData.forEach((item,i)=>{
  });
  card.appendChild(options);card.appendChild(feedback);quizRoot.appendChild(card);
 });
-function saveReflection(){
- const choice=document.getElementById("posterChoice").value;
- const reason=document.getElementById("posterReason").value.trim();
- const result=document.getElementById("reflectionResult");
- if(!choice||!reason){result.style.color="#9a4b22";result.textContent="Vyber plakát a napiš krátké zdůvodnění.";return;}
- result.style.color="#245b3d";result.textContent="Skvělé! Dokončil/a jsi aktivitu a své rozhodnutí jsi zdůvodnil/a.";
+/* PRAVDA, NEBO MYTUS */
+const mythData=[
+ {q:"Umělá inteligence dokáže vždy odpovědět správně.",truth:false,why:"Mýtus. AI se může splést, něco si domyslet nebo pracovat s neúplnými informacemi. Důležité odpovědi je potřeba ověřovat."},
+ {q:"AI se může učit z velkého množství příkladů a dat.",truth:true,why:"Pravda. Při trénování systém zpracovává data a hledá v nich vzory, které pak využívá při plnění úkolů."},
+ {q:"Každý obrázek, který vypadá realisticky, musí být skutečná fotografie.",truth:false,why:"Mýtus. AI dnes dokáže vytvářet velmi realistické obrázky. Samotný vzhled proto nemusí dokazovat, že se událost opravdu stala."},
+ {q:"Umělá inteligence může napodobit lidský hlas.",truth:true,why:"Pravda. Některé nástroje dokážou vytvořit umělý hlas nebo napodobit hlas konkrétního člověka. Proto je dobré být u nečekaných hlasových zpráv opatrný."},
+ {q:"AI rozumí světu a prožívá emoce stejně jako člověk.",truth:false,why:"Mýtus. AI může vytvářet věty, které působí empaticky, ale nemá lidské vědomí ani skutečné pocity."},
+ {q:"Doporučování videí nebo hudby může využívat umělou inteligenci.",truth:true,why:"Pravda. Systémy mohou vyhodnocovat, co sleduješ nebo posloucháš, a podle toho doporučovat další obsah."},
+ {q:"Když AI něco napíše sebejistě, musí to být pravda.",truth:false,why:"Mýtus. AI může podat chybnou informaci přesvědčivým způsobem. Sebejistý tón není důkaz správnosti."},
+ {q:"AI může pomáhat s překladem textu mezi jazyky.",truth:true,why:"Pravda. Překlad je jedním z běžných způsobů využití AI. Výsledek ale může obsahovat chyby nebo ztratit část významu."},
+ {q:"Je bezpečné zadat do libovolného AI nástroje své heslo nebo adresu.",truth:false,why:"Mýtus. Citlivé a osobní údaje do AI nástrojů nezadávej. Vždy přemýšlej, jaké informace sdílíš."},
+ {q:"AI může vytvořit text, obrázek, hudbu nebo video.",truth:true,why:"Pravda. Generativní AI umí vytvářet různé druhy obsahu podle zadání uživatele."},
+ {q:"Všechna videa a fotografie na internetu jsou pravá, pokud u nich není uvedeno, že jsou vytvořené AI.",truth:false,why:"Mýtus. Označení nemusí být vždy přítomné. U podezřelého obsahu hledej původní zdroj a ověřuj informace i jinde."},
+ {q:"Za to, jak člověk použije výsledek vytvořený AI, nese odpovědnost člověk.",truth:true,why:"Pravda. AI je nástroj. Člověk musí posoudit, zda je výsledek správný, vhodný a bezpečný, a rozhodnout, jak ho použije."}
+];
+const mythRoot=document.getElementById("mythQuestions");
+let mythCorrect=0,mythAnswered=0;
+function renderMythQuiz(){
+ mythRoot.innerHTML="";mythCorrect=0;mythAnswered=0;
+ document.getElementById("mythScore").textContent="";
+ document.getElementById("mythRestart").style.display="none";
+ mythData.forEach((item,i)=>{
+  const card=document.createElement("div");card.className="quiz-question";
+  const heading=document.createElement("h3");heading.textContent=(i+1)+". "+item.q;card.appendChild(heading);
+  const options=document.createElement("div");options.className="quiz-options";
+  const feedback=document.createElement("p");feedback.className="quiz-feedback";feedback.hidden=true;
+  ["Pravda","Mýtus"].forEach((label,j)=>{
+   const button=document.createElement("button");button.type="button";button.textContent=label;
+   button.addEventListener("click",()=>{
+    if(card.dataset.answered)return;
+    card.dataset.answered="1";mythAnswered++;
+    const answerIsTrue=j===0;
+    if(answerIsTrue===item.truth){mythCorrect++;button.classList.add("correct");}
+    else{button.classList.add("incorrect");options.children[item.truth?0:1].classList.add("correct");}
+    Array.from(options.children).forEach(b=>b.disabled=true);
+    feedback.hidden=false;
+    feedback.textContent=(answerIsTrue===item.truth?"Správně! ":"Tentokrát ne. ")+item.why;
+    document.getElementById("mythScore").textContent="Zodpovězeno "+mythAnswered+" z "+mythData.length+" tvrzení · správně "+mythCorrect+".";
+    if(mythAnswered===mythData.length){
+     document.getElementById("mythScore").textContent="Hotovo! Správně "+mythCorrect+" z "+mythData.length+" tvrzení. "+(mythCorrect>=10?"Skvělá práce!":"Prohlédni si vysvětlení a můžeš si výzvu zopakovat.");
+     document.getElementById("mythRestart").style.display="inline-block";
+    }
+   });
+   options.appendChild(button);
+  });
+  card.appendChild(options);card.appendChild(feedback);mythRoot.appendChild(card);
+ });
 }
+function restartMythQuiz(){renderMythQuiz();}
+renderMythQuiz();
 
 </script>
 
