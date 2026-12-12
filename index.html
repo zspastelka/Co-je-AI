@@ -10,7 +10,9 @@
 body{margin:0;padding:20px;font-family:Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
 .wrap{width:100%;max-width:none;margin:0 auto}
 .header{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:0 auto 22px}
-.header img{max-height:58px;max-width:150px;object-fit:contain}
+.header-left,.header-right{flex:0 0 auto}
+.header-left img,.header-right img{height:60px;max-height:none;max-width:180px;object-fit:contain}
+.header-center{flex:1;min-width:0;text-align:center}
 .support{font-size:11px;color:var(--muted)}
 .brand{text-align:right}
 h1{font-size:clamp(25px,4vw,38px);line-height:1.15;margin:0;text-align:center;color:#1f4771}
@@ -88,7 +90,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:12px}
 #viewer{display:none;position:fixed;inset:0;background:#07111eef;z-index:10;align-items:center;justify-content:center;padding:25px}
 #viewer img{max-width:95vw;max-height:90vh;object-fit:contain}
 #close{position:absolute;top:15px;right:18px;color:white;font-size:30px;cursor:pointer}
-@media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:650px){body{padding:12px}.header{gap:8px}.header img{max-width:85px;max-height:42px}.support{font-size:9px}.intro,.learning-outcome,.quiz-panel,.reflection{padding:15px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.case img{height:190px}.quiz-options{grid-template-columns:1fr}}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:650px){body{padding:12px}.header{gap:8px}.header-left img,.header-right img{height:auto;max-width:85px;max-height:42px}.header-center h1{font-size:clamp(18px,4vw,25px)}.header-center .subtitle{font-size:12px;margin:5px 0 0}.support{font-size:9px}.intro,.learning-outcome,.quiz-panel,.reflection{padding:15px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.case img{height:190px}.quiz-options{grid-template-columns:1fr}}
 
 </style>
 </head>
@@ -98,11 +100,13 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:12px}
 <!-- HLAVIČKA -->
 <div class="wrap">
 <header class="header">
- <div><img src="logo-o2-chytra-skola.png" alt="O2 Chytrá škola"><div class="support">Podpořeno z programu O2 Chytrá škola.</div></div>
- <div class="brand"><img src="logo-zs-pastelka.png" alt="ZŠ Pastelka"></div>
+ <div class="header-left"><img src="logo-o2-chytra-skola.png" alt="O2 Chytrá škola"><div class="support">Podpořeno z programu O2 Chytrá škola.</div></div>
+ <div class="header-center">
+  <h1>Co je to AI</h1>
+  <p class="subtitle">Vyhledáváme informace o AI a tvoříme plakátky</p>
+ </div>
+ <div class="header-right"><img src="logo-zs-pastelka.png" alt="ZŠ Pastelka"></div>
 </header>
-<h1>Co je to AI</h1>
-<p class="subtitle">Vyhledáváme informace o AI a tvoříme plakátky</p>
 <!-- BLOK -->
 
 
