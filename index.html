@@ -44,6 +44,25 @@ label{font-weight:bold;display:block;margin:14px 0 6px}
 .reflection textarea{min-height:84px;resize:vertical}
 .reflection button{background:var(--blue);color:white;text-align:center}
 .reflection-result{margin-top:12px;color:#23734c;font-weight:bold}
+
+/* VZHLED KVÍZU – Ověř si, co víš o AI */
+#quiz{position:relative;overflow:hidden;background:linear-gradient(135deg,#edf5ff 0%,#f8fbff 58%,#eef6fc 100%);border:1px solid #cbdff2;padding:clamp(22px,3vw,34px)}
+#quiz:before{content:"";position:absolute;right:-48px;top:-65px;width:190px;height:190px;border-radius:50%;background:#dcecff;opacity:.65}
+#quiz h2{position:relative;display:flex;align-items:center;gap:12px;font-size:clamp(22px,2.4vw,29px);margin-bottom:8px;color:#1f4d7b}
+#quiz h2:before{content:"🧠";display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;flex:0 0 46px;border-radius:14px;background:#d9eaff;font-size:24px}
+#quiz>p{position:relative;color:#52677e;font-size:16px;margin:0 0 20px}
+#quiz #quizQuestions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+#quiz .quiz-question{position:relative;margin:0;padding:19px;background:rgba(255,255,255,.92);border:1px solid #d9e6f2;border-radius:14px;box-shadow:0 4px 14px #244c7010;transition:transform .18s ease,box-shadow .18s ease}
+#quiz .quiz-question:hover{transform:translateY(-2px);box-shadow:0 7px 18px #244c7018}
+#quiz .quiz-question h3{font-size:16px;line-height:1.45;color:#263f59;margin:0 0 14px}
+#quiz .quiz-options{grid-template-columns:1fr;gap:8px}
+#quiz .quiz-options button{display:flex;align-items:center;min-height:43px;padding:10px 13px;border:1px solid #dce6f0;border-radius:10px;background:#f5f8fc;color:#304b67;font-size:14px;font-weight:600;line-height:1.35;transition:background .15s,border-color .15s,transform .15s}
+#quiz .quiz-options button:not(:disabled):hover{background:#e7f1fc;border-color:#91b8df;transform:translateX(2px)}
+#quiz .quiz-options button:disabled{opacity:1;color:#66788a}
+#quiz .quiz-feedback{margin:12px 0 0;padding:12px 13px;border-left:4px solid #5b91c5;border-radius:8px;background:#edf5fc;color:#304b67;font-size:14px}
+#quiz .quiz-score{margin-top:18px;padding:13px 16px;border-radius:11px;background:#dcecff;color:#214f7d}
+@media(max-width:760px){#quiz #quizQuestions{grid-template-columns:1fr}#quiz .quiz-question:hover{transform:none}}
+
 footer{text-align:center;color:var(--muted);font-size:12px;padding:12px}
 #viewer{display:none;position:fixed;inset:0;background:#07111eef;z-index:10;align-items:center;justify-content:center;padding:25px}
 #viewer img{max-width:95vw;max-height:90vh;object-fit:contain}
