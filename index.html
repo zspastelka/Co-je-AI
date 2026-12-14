@@ -51,7 +51,7 @@ label{font-weight:bold;display:block;margin:14px 0 6px}
 #quiz{position:relative;overflow:hidden;background:linear-gradient(135deg,#edf5ff 0%,#f8fbff 58%,#eef6fc 100%);border:1px solid #cbdff2;padding:clamp(22px,3vw,34px)}
 #quiz:before{content:"";position:absolute;right:-48px;top:-65px;width:190px;height:190px;border-radius:50%;background:#dcecff;opacity:.65}
 #quiz h2{position:relative;display:flex;align-items:center;gap:12px;font-size:clamp(22px,2.4vw,29px);margin-bottom:8px;color:#1f4d7b}
-#quiz h2:before{content:"🧠";display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;flex:0 0 46px;border-radius:14px;background:#d9eaff;font-size:24px}
+#quiz h2:before{content:none;display:none}
 #quiz>p{position:relative;color:#52677e;font-size:16px;margin:0 0 20px}
 #quiz #quizQuestions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
 #quiz .quiz-question{position:relative;margin:0;padding:19px;background:rgba(255,255,255,.92);border:1px solid #d9e6f2;border-radius:14px;box-shadow:0 4px 14px #244c7010;transition:transform .18s ease,box-shadow .18s ease}
@@ -189,7 +189,7 @@ footer,.footer{color:var(--muted,#64748b)}
 <div id="board" class="grid"></div>
 
 <section class="quiz-panel" id="quiz">
- <h2>2. Ověř si, co víš o AI</h2>
+ 
  <p>Vyber u každé otázky jednu odpověď. Po kliknutí se dozvíš, jestli ses rozhodl/a správně.</p>
  <div id="quizQuestions"></div>
  <div class="quiz-score" id="quizScore" aria-live="polite"></div>
